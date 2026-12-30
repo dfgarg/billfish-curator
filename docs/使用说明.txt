@@ -1,0 +1,47 @@
+Billfish Curator（bfcurator）使用说明
+=====================================
+
+一、这是什么
+给 Billfish（蓝鱼素材管家）用的 AI 整理与检索工具，提供命令行（CLI）和 MCP Server 两种入口：
+让 AI 自动看图/看视频关键帧/读工程，给素材打受控标签、写结构化备注；以后 AI 或你自己都能按
+关键词、标签、类型、时长、横竖屏快速翻素材库。
+
+二、怎么运行
+1) 命令行（otherdev 环境）：
+   D:\Miniconda3\envs\otherdev\Scripts\bfcurator.exe doctor
+   D:\Miniconda3\envs\otherdev\Scripts\bfcurator.exe stats
+   D:\Miniconda3\envs\otherdev\Scripts\bfcurator.exe search 科技感 片头
+   D:\Miniconda3\envs\otherdev\Scripts\bfcurator.exe untagged
+2) MCP Server（给 AI Agent 用）：
+   D:\Miniconda3\envs\otherdev\Scripts\bfcurator.exe mcp
+   推荐在 CC Switch 的 MCP 面板新增 stdio 服务器：
+     名称：billfish-curator
+     命令：D:\Miniconda3\envs\otherdev\Scripts\bfcurator.exe
+     参数：mcp --lib E:\本地资源库
+   勾选要同步的 Agent 即可（Claude / Codex / WorkBuddy 等）。
+
+三、数据放在哪
+- 配置与词表：%APPDATA%\BillfishCurator\
+    config.json（可选，覆盖 lib / taxonomy / frames_dir）
+    taxonomy.yaml（标签词表，可自行增删；7 组 84 词）
+    frames\（视频抽帧与联系表缓存）
+- 素材库：自动读取 Billfish 的最近资源库（E:\本地资源库\），也可 --lib 指定。
+
+四、写入安全
+- 默认只预览（dry-run），加 --apply 才真正写库（MCP 里 dry_run=false）。
+- 写前自动备份 billfish.db.bak-时间戳，备份在 E:\本地资源库\.bf\ 下。
+- add_tags 必须在词表内；自由标签放 free_tags。
+- 只更新/关联 Billfish 已入库的记录，不伪造、不删除素材。
+- 写完如界面没变，切到别的素材再切回（或重启 Billfish）即可。
+
+五、常用命令
+  doctor                 环境自检
+  stats                  概览
+  taxonomy               查看词表
+  list / search          列素材 / 搜素材
+  untagged               未整理素材
+  show <id>              单条详情
+  frames <id>            视频抽帧 + 关键帧联系表
+  apply <json> [--apply] 写标签/备注（默认预览）
+  backup                 手动备份数据库
+  mcp-config             打印各客户端的 MCP 配置片段
