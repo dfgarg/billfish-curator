@@ -230,8 +230,8 @@ class TestConfig(BaseCase):
         try:
             ini = self.tmp / "roaming" / "Billfish" / "config" / "recent_lib.ini"
             ini.parent.mkdir(parents=True, exist_ok=True)
-            ini.write_text("[LoadDefaultLibType]\nType=0\nLastLoadLibPath=E:\\\\本地资源库\\\\\n\n[ResourceLibsVector]\n1\\Path=E:/本地资源库\n", encoding="utf-8")
-            self.assertEqual(config.billfish_recent_lib(), Path("E:\\本地资源库"))
+            ini.write_text("[LoadDefaultLibType]\nType=0\nLastLoadLibPath=D:\\\\BillfishLib\\\\\n\n[ResourceLibsVector]\n1\\Path=D:/BillfishLib\n", encoding="utf-8")
+            self.assertEqual(config.billfish_recent_lib(), Path("D:\\BillfishLib"))
         finally:
             if old is None:
                 os.environ.pop("APPDATA", None)

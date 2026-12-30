@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """构建并发布 Billfish Curator（Windows 单文件 EXE）。
 
-用法（otherdev 环境）：
-    D:\\Miniconda3\\envs\\otherdev\\python.exe build.py
-    D:\\Miniconda3\\envs\\otherdev\\python.exe build.py --skip-tests
+用法：
+    python build.py
+    python build.py --skip-tests
 """
 from __future__ import annotations
 

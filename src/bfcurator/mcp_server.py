@@ -3,7 +3,7 @@
 
 启动：
     bfcurator mcp
-    bfcurator mcp --lib "E:\\本地资源库"
+    bfcurator mcp --lib "<资源库目录>"
 """
 from __future__ import annotations
 
