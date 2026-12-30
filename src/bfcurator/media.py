@@ -2,6 +2,7 @@
 """视频抽帧与关键帧联系表（给多模态 AI 看视频画面用）。"""
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -19,6 +20,9 @@ def find_ffmpeg() -> Optional[str]:
         return _FFMPEG
     _FFMPEG_RESOLVED = True
     cands: list[str] = []
+    override = os.environ.get("BFCURATOR_FFMPEG")
+    if override:
+        cands.append(override)
     try:
         import imageio_ffmpeg  # type: ignore
 
@@ -28,7 +32,11 @@ def find_ffmpeg() -> Optional[str]:
     w = shutil.which("ffmpeg")
     if w:
         cands.append(w)
-    cands.append(r"C:\Program Files\Billfish\ffmpegLite64.exe")
+    # Billfish 安装目录自带的 ffmpegLite64.exe（按系统 Program Files 目录推导，不写死盘符）
+    for env_key in ("ProgramFiles", "ProgramFiles(x86)"):
+        base = os.environ.get(env_key)
+        if base:
+            cands.append(str(Path(base) / "Billfish" / "ffmpegLite64.exe"))
     for c in cands:
         try:
             if c and Path(c).is_file():

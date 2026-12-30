@@ -10,7 +10,7 @@ Billfish 的素材数据在本地 SQLite：`<资源库>\.bf\billfish.db`。本�
 ## 入口
 
 - **MCP 工具**（Agent 已接入时优先用）：`bf_stats`、`bf_search`、`bf_get`、`bf_list_untagged`、`bf_list_tags`、`bf_get_taxonomy`、`bf_extract_frames`、`bf_apply_annotations`、`bf_backup`
-- **CLI**：`D:\Miniconda3\envs\otherdev\Scripts\bfcurator.exe`（或 `D:\Miniconda3\envs\otherdev\python.exe -m bfcurator`）
+- **CLI**：安装后的 `bfcurator` 命令（或 `python -m bfcurator`；Windows 单文件版即 `bfcurator.exe`）
 
 CLI 常用命令（都支持 `--json`）：
 
