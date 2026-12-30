@@ -29,7 +29,7 @@ Billfish 没有对外的写入 API。本工具采用与社区项目 [billfish-sk
 需要 Python 3.10+（开发环境为 Python 3.11）。
 
 ```bash
-git clone https://github.com/<your-name>/billfish-curator.git
+git clone https://github.com/dfgarg/billfish-curator.git
 cd billfish-curator
 python -m pip install -e .
 ```
