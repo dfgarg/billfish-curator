@@ -21,6 +21,11 @@ def _setup_stdio() -> None:
             stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
         except Exception:
             pass
+    # Windows 非控制台管道下 sys.stdin 默认用本地编码（如 cp1252），需固定为 UTF-8
+    try:
+        sys.stdin.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
+    except Exception:
+        pass
 
 
 def _print_json(obj) -> None:
@@ -332,7 +337,8 @@ def cmd_apply(args) -> int:
     try:
         lib, source = _resolve_lib(args)
         if args.input == "-":
-            raw = sys.stdin.read()
+            buf = getattr(sys.stdin, "buffer", None)
+            raw = buf.read().decode("utf-8-sig") if buf is not None else sys.stdin.read()
         else:
             raw = Path(args.input).read_text(encoding="utf-8-sig")
         data = json.loads(raw)

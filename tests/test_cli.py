@@ -12,10 +12,12 @@ sys.path.insert(0, str(ROOT / "tests"))
 import fixture  # noqa: E402
 
 
-def run_cli(lib: Path, appdata: Path, args: list[str], stdin_text: str | None = None) -> subprocess.CompletedProcess:
+def run_cli(lib: Path, appdata: Path, args: list[str], stdin_text: str | None = None, extra_env: dict | None = None) -> subprocess.CompletedProcess:
     env = os.environ.copy()
     env["PYTHONPATH"] = str(ROOT / "src") + os.pathsep + env.get("PYTHONPATH", "")
     env["BFCURATOR_APPDATA"] = str(appdata)
+    if extra_env:
+        env.update(extra_env)
     return subprocess.run(
         [sys.executable, "-m", "bfcurator", "--lib", str(lib)] + args,
         input=(stdin_text or "").encode("utf-8") if stdin_text is not None else None,
@@ -67,7 +69,9 @@ class TestCli(unittest.TestCase):
     def test_apply_cli_dryrun_then_apply(self):
         payload = json.dumps({"annotations": [{"file_id": 1, "add_tags": ["图片", "科技感"], "note": "深色海报"}]}, ensure_ascii=False)
         before = fixture.snapshot_db(self.lib)
-        proc = run_cli(self.lib, self.appdata, ["apply", "-", "--json"], stdin_text=payload)
+        # 模拟 Windows 非控制台管道默认 cp1252 的 stdio 编码，确保中文 stdin 仍按 UTF-8 解析
+        proc = run_cli(self.lib, self.appdata, ["apply", "-", "--json"], stdin_text=payload,
+                       extra_env={"PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0"})
         self.assertEqual(proc.returncode, 0, proc.stderr.decode("utf-8", errors="replace"))
         res = self._json(proc)
         self.assertTrue(res["ok"] and res["dry_run"])
