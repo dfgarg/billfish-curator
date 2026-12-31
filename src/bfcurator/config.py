@@ -71,13 +71,13 @@ def billfish_recent_lib() -> Path | None:
     for line in text.splitlines():
         s = line.strip()
         if s.startswith("LastLoadLibPath="):
-            val = s.split("=", 1)[1].strip().replace("\\\\", "\\")
+            val = s.split("=", 1)[1].strip().replace("\\\\", "\\").rstrip("\\/")
             if val:
                 return Path(val)
     for line in text.splitlines():
         s = line.strip()
         if "\\Path=" in s or s.startswith("Path="):
-            val = s.split("=", 1)[1].strip().replace("\\\\", "\\")
+            val = s.split("=", 1)[1].strip().replace("\\\\", "\\").rstrip("\\/")
             if val:
                 return Path(val)
     return None
